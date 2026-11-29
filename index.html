@@ -1,232 +1,318 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tu preparación laboral, paso a paso</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
-
-    <link rel="stylesheet" href="style.css">
-    <script src="script.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="PRECV">
+<meta name="theme-color" content="#1D4D74">
+<title>PRECV | Tu preparación laboral, paso a paso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Roboto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style-hu.css">
+<script src="script.js" defer></script>
 </head>
 <body>
-    <a class="skip-link" href="#contenido">Saltar al contenido</a>
-    <header class = "navbar" >
-        <div class = "logo"> 
-            <span class = "logo-texto" > PRECV </span>
-        </div>
-        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú">
-            <span class="nav-toggle-barra"></span>
-        </button>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
 
-        <nav class = "nav-links" id="menu-principal">
-            <!-- Son enlaces hipervinculas que significan que la ágina se deslizará automaticamente hacia la sección de la misma página que tenga el identificador id = "simulador" , igual con registro-->
-            <a href="#ofrecemos">Qué ofrecemos</a>
-            <a href="#acceso" data-abrir="login">Iniciar sesión</a>
-            <a href="#acceso" data-abrir="registro" class="nav-cta">Registrarse</a>
-        </nav>
-    </header>
+<!-- HU-017: menú con etiquetas claras y orden lógico -->
+<header class="navbar">
+  <a class="logo" href="#contenido" aria-label="PRECV, ir al inicio"><span class="logo-texto">PRECV</span></a>
+  <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span class="nav-toggle-barra"></span></button>
+  <nav class="nav-links" id="menu-principal" aria-label="Principal">
+    <a href="#ofrecemos">Qué ofrecemos</a>
+    <a href="#cv">Mi espacio</a>
+    <a href="#recursos">Recursos</a>
+    <a href="#app">App iPhone</a>
+    <a href="#acceso" data-abrir="login" class="nav-auth">Iniciar sesión</a>
+    <a href="#acceso" data-abrir="registro" class="nav-auth nav-cta">Registrarse</a>
+    <span class="nav-usuario" id="nav-usuario" hidden></span>
+    <button type="button" class="nav-salir" id="btn-logout" hidden>Cerrar sesión</button>
+  </nav>
+</header>
 
-    
-    <main class = "hero-section" id = "contenido"> <!--Le indica a los navegadores que aqui comienza el contenido principal-->
-        <div class = "hero-contenido"> <!-- La usaremos para agrupar y alinear todo el bloque de texto-->
-            <h1 class = "hero-titulo">Tu preparación laboral,<br> paso a paso</h1> <!--el H1 es el titulo y el <br> es simplemente un salto de línea -->
-            <p class = "hero-description"> Practica entrevistas, construye tu CV y sigue tu progreso a tu propio ritmo   </p>
-            <button class = "btn-primario"> Comienza ahora </button> 
-
-            <!--Falta imagen explicativa-->
-
-        </div>
-        <div class="hero-visual" aria-hidden="true">
-            <div class="mock-ventana">
-                <div class="mock-barra"><span></span><span></span><span></span></div>
-                <div class="mock-cuerpo">
-                    <p class="mock-pregunta">Cuéntame sobre un reto que superaste en un trabajo en equipo.</p>
-                    <p class="mock-grabando">● Grabando tu respuesta</p>
-                    <ul class="mock-metricas">
-                        <li>Contacto visual <span class="mock-barra-prog"><i style="width: 78%"></i></span></li>
-                        <li>Ritmo del habla <span class="mock-barra-prog"><i style="width: 64%"></i></span></li>
-                        <li>Claridad <span class="mock-barra-prog"><i style="width: 85%"></i></span></li>
-                    </ul>
-                    <p class="mock-nota">Vista ilustrativa de una simulación.</p>
-                </div>
-            </div>
-        </div>
-    </main>
-
-    <div class = "precv-auth-section"> 
-        <div class = "precv-auth-card">
-            <div class="precv-auth-opciones">
-            <button class type = "button" id = "btn-registro">
-                Registrarse   
-            </button>
-
-            <button class type ="button" id = "btn-login">
-                Iniciar sesion
-            </button>
-            </div>
-
-        <div id = "form-registro">
-            <!-- FORMULARIO DE REGISTRO -->
-            <div class = "precv-auth-titulo"> Crea tu cuenta</div>
-            <p class = "precv-auth-subtitulo"> Únete a PRECV y mejora tu perfil laboral</p>
-
-            <form class = "precv-auth-form" action="#" methd = "POST"> 
-            <div class="precv-form-grid">
-                <div class="precv-form-group">
-                    <!-- Textos en Lato, como dicta tu guía de estilos -->
-                    <label for="nombre" class="precv-label">Nombre completo*</label>
-                    <input type="text" id="nombre" class="precv-input" placeholder=" " required>
-                </div>
-
-                <div class="precv-form-correo-electronico"> 
-                    <label for="correo-electronico" class="precv-label">Correo electrónico*</label>
-                    <input type="text" id="correo-electronico" class="precv-input" placeholder=" " required>
-                </div>
-
-                <div class="precv-form-contraseña"> 
-                    <label for="contraseña" class="precv-label">Contraseña*</label>
-                    <input type="password" id="contraseña" class="precv-input" placeholder=" " required>
-                </div>
-
-                <div class="precv-form-group">
-                    <label for="etapa" class="precv-label">¿En qué etapa estás?*</label>
-                    <select id="etapa" class="precv-input" required>
-                        <option value="" disabled selected>Selecciona una opción</option>
-                        <option value="estudiante">Estudiante</option>
-                        <option value="egresado">Egresado</option>
-                        <option value="profesional">Profesional</option>
-                    </select>
-                </div>
-
-            </div>
-            <button class type="submit">Crear mi cuenta</button>
-            </form>
-        </div>
-
-        </div>
-
-        <!-- FORMULARIO DE INICIO DE SESIÓN  -->
-        <div id="form-login">    
-            <div class="precv-auth-titulo">
-            Bienvenido de nuevo
-            </div>
-        
-        <p class="precv-auth-subtitulo">   
-            Continúa con tu preparación laboral
-        </p>
-
-        <form class = "precv-auth-form" action="#" methd = "POST"> 
-        <div class="precv-form-grid">
-            <div class="precv-form-group">
-                    <!-- Textos en Lato, como dicta tu guía de estilos -->
-                    <label for="nombre" class="precv-label">Nombre completo*</label>
-                    <input type="text" id="nombre" class="precv-input" placeholder=" " required>
-                </div>
-        
-                <div class="precv-form-contraseña"> 
-                    <label for="contraseña" class="precv-label">Contraseña*</label>
-                    <input type="text" id="contraseña" class="precv-input" placeholder=" " required>
-                </div>
-                
-            </div>
-            <button class type="submit">Inicia sesion</button>
-            </form>
-        </div>
+<main class="hero-section" id="contenido">
+  <div class="hero-contenido">
+    <h1 class="hero-titulo">Tu preparación laboral,<br> paso a paso</h1>
+    <p class="hero-description">Practica entrevistas, construye tu CV y sigue tu progreso a tu propio ritmo</p>
+    <div class="hero-acciones">
+      <a class="btn-primario" href="#acceso" data-abrir="registro">Comienza ahora</a>
+      <a class="btn-secundario" href="#ofrecemos">Conoce más</a>
     </div>
-    </section>  
+  </div>
+  <div class="hero-visual" aria-hidden="true">
+    <div class="mock-ventana">
+      <div class="mock-barra"><span></span><span></span><span></span></div>
+      <div class="mock-cuerpo">
+        <p class="mock-pregunta">Cuéntame sobre un reto que superaste en un trabajo en equipo.</p>
+        <p class="mock-grabando">● Grabando tu respuesta</p>
+        <ul class="mock-metricas">
+          <li>Contacto visual <span class="mock-barra-prog"><i style="width: 78%"></i></span></li>
+          <li>Ritmo del habla <span class="mock-barra-prog"><i style="width: 64%"></i></span></li>
+          <li>Claridad <span class="mock-barra-prog"><i style="width: 85%"></i></span></li>
+        </ul>
+        <p class="mock-nota">Vista ilustrativa de una simulación.</p>
+      </div>
+    </div>
+  </div>
+</main>
 
-    <hr>
-    <section class="precv-section-conocequeofrecemos">
-        <h2 class="precv-section-conocequeofrecemos-titulo"> Conoce lo que ofrecemos </h2>
-        
-        <!-- Aqui deberia de ir un algunos parrafos que digan: contexto de precv, que superaras(miedo,etc), como lo haras, resultados de personas exitosas(yo) -->
-        
-        <div class="precv-section-conocequeofrecemos-contexto">
-            <h3 class="precv-section-conocequeofrecemos-contexto-titulo"> Contexto: </h3>
-            <p>
-                lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-            </p>
-        </div>
-            <div class="precv-section-conocequeofrecemos-simulacion">
-            <h3 class="precv-section-conocequeofrecemos-simulacion-titulo"> Simulaciones de entrevistas: </h3>
-            <p>
-Practica entrevistas laborales mediante simulaciones interactivas basadas en situaciones reales de selección.
-            </p>
-        </div>
-        <div class="precv-section-conocequeofrecemos-cv">
-            <h3 class="precv-section-conocequeofrecemos-cv-titulo"> Constructor de CV: </h3>
-            <p>
-                Edita tu plantilla, guarda versiones para distintas ofertas y expórtalo en un formato limpio, listo para postular.
-            </p>
-        </div>
-        <div class="precv-section-conocequeofrecemos-progreso">
-            <h3 class="precv-section-conocequeofrecemos-progreso-titulo"> Seguimiento de progreso: </h3>
-            <p>
-                Revisa tu historial de sesiones, mantén tu racha de práctica y mira cómo mejoras con el tiempo.
-            </p>
-        </div>
-        <div class="precv-section-conocequeofrecemos-superaras">
-            <h3 class="precv-section-conocequeofrecemos-superaras-titulo"> Lo que superaras: </h3>
-            <p>
-                lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim 
-            </p>
-        </div>
-        <div class="precv-section-conocequeofrecemos-superaras-como">
-            <h3 class="precv-section-conocequeofrecemos-superaras-como-titulo"> Como lo haras: </h3>
-            <p>
-                lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim 
-            </p>
-        </div>
-        <div class="precv-section-conocequeofrecemos-superaras-resultados">
-            <h3 class="precv-section-conocequeofrecemos-superaras-resultados-titulo"> Testimonios: </h3>
-            <!-- Imagenes y nombres de exisotos -->
-        </div>
-    </section>
-    <hr>
+<!-- HU-013 registro · HU-014 login/logout · HU-029 gestión de perfil -->
+<section class="precv-auth-section" id="acceso" aria-labelledby="acceso-titulo">
+  <h2 class="sr-only" id="acceso-titulo">Acceso a tu cuenta</h2>
+  <div class="precv-auth-card">
+    <div id="auth-formularios">
+      <div class="precv-auth-opciones" role="tablist" aria-label="Registro o inicio de sesión">
+        <button type="button" class="precv-tab" role="tab" id="btn-registro" aria-controls="form-registro" aria-selected="true">Registrarse</button>
+        <button type="button" class="precv-tab" role="tab" id="btn-login" aria-controls="form-login" aria-selected="false" tabindex="-1">Iniciar sesión</button>
+      </div>
 
-    <footer class="precv-footer">
-        <div class="precv-footer-nosotros">
-            <h3 class="precv-footer-nosotros-titulo"> 
-                Quienes somos
-            </h3>
-            <ul class="precv-footer-nostros-lista">
-                <li> Nosotros. </li>
-                <li> Sostenibilidad </li>
-                <li> Noticias </li>
-                <li> Somos Transparentes </li>
-            </ul>
-        </div>
-        <div class="precv-footer-Ayudaycontacto">
-            <h3 class="precv-footer-ayudaycontacto-titulo"> 
-                Ayuda y contacto
-            </h3>
-            <ul class="precv-footer-ayudaycontacto-lista">
-                <li> Canales oficiales </li>
-                <li> Centro de ayuda </li>
-                <li> Preguntas frecuentes </li>
-                <li> Actualiza tus datos </li>
-            </ul>
-        </div>
-        <div class="precv-footer-contactanos">
-            <h3 class="precv-footer-contactanos-titulo"> 
-                Contactanos
-            </h3>
-            <ul class="precv-footer-contactanos-lista">
-                <li> Por via WhatsApp, atencion de 24 horas </li>
-                <!-- aqui deberia de haber una  imagen del numero de maucho e iconito de wasap-->
-            </ul>
-        </div>
-        <hr>
-        <div class="precv-footer-copyright">
-            <p>&copy; Copyright 2026 - Todos los derechos reservados<br>
-            PRECV S.R.L <br> <!-- SRL es sociedad de responsabilidad limitada, es de pocos miembros-->
-            Av. Canada N° 1180, La Victoria, Lima, Perú <br> RUC: 60000000007 <p>
-        </div>
-    </footer>
+      <div id="form-registro" role="tabpanel" aria-labelledby="btn-registro">
+        <h3 class="precv-auth-titulo">Crea tu cuenta</h3>
+        <p class="precv-auth-subtitulo">Únete a PRECV y mejora tu perfil laboral</p>
+        <form class="precv-auth-form" data-form="registro" novalidate>
+          <div class="precv-form-grid">
+            <div class="precv-form-group">
+              <label for="reg-nombre" class="precv-label">Nombre completo*</label>
+              <input type="text" id="reg-nombre" class="precv-input" data-validar="nombre" autocomplete="name" aria-describedby="reg-nombre-error" required>
+              <p class="precv-error" id="reg-nombre-error" hidden></p>
+            </div>
+            <div class="precv-form-group">
+              <label for="reg-correo" class="precv-label">Correo electrónico*</label>
+              <input type="email" id="reg-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="reg-correo-error" required>
+              <p class="precv-error" id="reg-correo-error" hidden></p>
+            </div>
+            <div class="precv-form-group">
+              <label for="reg-password" class="precv-label">Contraseña*</label>
+              <div class="precv-input-wrap">
+                <input type="password" id="reg-password" class="precv-input" data-validar="password" autocomplete="new-password" aria-describedby="reg-password-ayuda reg-password-error" required>
+                <button type="button" class="precv-ver-pass" data-toggle-pass="reg-password" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
+              <p class="precv-ayuda" id="reg-password-ayuda">Mínimo 8 caracteres, una mayúscula y un número.</p>
+              <p class="precv-error" id="reg-password-error" hidden></p>
+            </div>
+            <div class="precv-form-group">
+              <label for="reg-etapa" class="precv-label">¿En qué etapa estás?*</label>
+              <select id="reg-etapa" class="precv-input" data-validar="etapa" aria-describedby="reg-etapa-error" required>
+                <option value="" disabled selected>Selecciona una opción</option>
+                <option value="Estudiante">Estudiante</option>
+                <option value="Egresado">Egresado</option>
+                <option value="Profesional">Profesional</option>
+              </select>
+              <p class="precv-error" id="reg-etapa-error" hidden></p>
+            </div>
+          </div>
+          <button class="btn-primario btn-bloque" type="submit">Crear mi cuenta</button>
+          <p class="precv-status" role="status" hidden></p>
+        </form>
+      </div>
 
+      <div id="form-login" role="tabpanel" aria-labelledby="btn-login" hidden>
+        <h3 class="precv-auth-titulo">Bienvenido de nuevo</h3>
+        <p class="precv-auth-subtitulo">Continúa con tu preparación laboral</p>
+        <form class="precv-auth-form" data-form="login" novalidate>
+          <div class="precv-form-grid">
+            <div class="precv-form-group">
+              <label for="login-correo" class="precv-label">Correo electrónico*</label>
+              <input type="email" id="login-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="login-correo-error" required>
+              <p class="precv-error" id="login-correo-error" hidden></p>
+            </div>
+            <div class="precv-form-group">
+              <label for="login-password" class="precv-label">Contraseña*</label>
+              <div class="precv-input-wrap">
+                <input type="password" id="login-password" class="precv-input" data-validar="requerido" autocomplete="current-password" aria-describedby="login-password-error" required>
+                <button type="button" class="precv-ver-pass" data-toggle-pass="login-password" aria-label="Mostrar contraseña">Mostrar</button>
+              </div>
+              <p class="precv-error" id="login-password-error" hidden></p>
+            </div>
+          </div>
+          <button class="btn-primario btn-bloque" type="submit">Iniciar sesión</button>
+          <p class="precv-status" role="status" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <!-- HU-029 CA02: actualizar datos del perfil en cualquier momento -->
+    <div id="panel-cuenta" hidden>
+      <h3 class="precv-auth-titulo">Mi cuenta</h3>
+      <p class="precv-auth-subtitulo">Actualiza tus datos cuando quieras.</p>
+      <form class="precv-auth-form" data-form="cuenta" novalidate>
+        <div class="precv-form-grid">
+          <div class="precv-form-group">
+            <label for="cuenta-nombre" class="precv-label">Nombre completo*</label>
+            <input type="text" id="cuenta-nombre" class="precv-input" data-validar="nombre" aria-describedby="cuenta-nombre-error">
+            <p class="precv-error" id="cuenta-nombre-error" hidden></p>
+          </div>
+          <div class="precv-form-group">
+            <label for="cuenta-etapa" class="precv-label">Etapa / nivel de estudios*</label>
+            <select id="cuenta-etapa" class="precv-input" data-validar="etapa" aria-describedby="cuenta-etapa-error">
+              <option value="Estudiante">Estudiante</option>
+              <option value="Egresado">Egresado</option>
+              <option value="Profesional">Profesional</option>
+            </select>
+            <p class="precv-error" id="cuenta-etapa-error" hidden></p>
+          </div>
+          <div class="precv-form-group">
+            <label for="cuenta-area" class="precv-label">Área profesional</label>
+            <input type="text" id="cuenta-area" class="precv-input" placeholder="Ej.: Desarrollo de software">
+          </div>
+        </div>
+        <button class="btn-primario btn-bloque" type="submit">Guardar cambios</button>
+        <p class="precv-status" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="precv-section-conocequeofrecemos" id="ofrecemos">
+  <h2 class="precv-section-conocequeofrecemos-titulo">Conoce lo que ofrecemos</h2>
+  <div class="tarjetas">
+    <article class="tarjeta">
+      <h3>Simulaciones de entrevistas</h3>
+      <p>Practica entrevistas laborales mediante simulaciones interactivas basadas en situaciones reales de selección.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Constructor de CV</h3>
+      <p>Edita tu plantilla, guarda versiones para distintas ofertas y expórtalo en un formato limpio, listo para postular.</p>
+    </article>
+    <article class="tarjeta">
+      <h3>Seguimiento de progreso</h3>
+      <p>Revisa tu historial de sesiones, mantén tu racha de práctica y mira cómo mejoras con el tiempo.</p>
+    </article>
+  </div>
+</section>
+
+<!-- Espacio de trabajo: HU-015 perfiles, HU-001/002/003/008 CV, HU-024 plan -->
+<section class="seccion-clara" id="cv" aria-labelledby="cv-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="cv-titulo" tabindex="-1">Tu espacio de trabajo</h2>
+
+  <div id="cv-bloqueado" class="panel bloque-texto">
+    <p>Inicia sesión o crea tu cuenta gratis para probar el editor de CV, tus perfiles y tu plan de práctica.</p>
+    <div class="acciones"><a class="btn-primario" href="#acceso" data-abrir="registro">Crear mi cuenta</a><a class="btn-secundario" href="#acceso" data-abrir="login">Ya tengo cuenta</a></div>
+  </div>
+
+  <div id="cv-espacio" class="espacio" hidden>
+    <p class="estado-texto" id="cv-estado" role="status"></p>
+
+    <!-- HU-015 -->
+    <div class="panel">
+      <h3>Perfiles</h3>
+      <p class="precv-ayuda">Cada perfil tiene su propio CV, links, versiones y plan. Útil para separar postulaciones por tipo de empresa o puesto.</p>
+      <div class="fila">
+        <div class="precv-form-group"><label class="precv-label" for="perfil-sel">Perfil activo</label><select id="perfil-sel" class="precv-input"></select></div>
+        <div class="precv-form-group"><label class="precv-label" for="perfil-nombre">Nombre del nuevo perfil</label><input id="perfil-nombre" class="precv-input" type="text" maxlength="40" aria-describedby="perfil-nombre-error"></div>
+        <button type="button" class="btn-secundario" id="perfil-crear">Crear nuevo perfil</button>
+      </div>
+      <p class="precv-error" id="perfil-nombre-error" hidden></p>
+    </div>
+
+    <!-- HU-001 -->
+    <div class="panel">
+      <h3>Editar CV</h3>
+      <div class="precv-form-grid">
+        <div class="precv-form-group"><label class="precv-label" for="cv-experiencia">Experiencia</label><textarea id="cv-experiencia" class="precv-input" data-seccion data-validar="texto" data-nombre="Experiencia" aria-describedby="cv-experiencia-error"></textarea><p class="precv-error" id="cv-experiencia-error" hidden></p></div>
+        <div class="precv-form-group"><label class="precv-label" for="cv-educacion">Educación</label><textarea id="cv-educacion" class="precv-input" data-seccion data-validar="texto" data-nombre="Educación" aria-describedby="cv-educacion-error"></textarea><p class="precv-error" id="cv-educacion-error" hidden></p></div>
+        <div class="precv-form-group"><label class="precv-label" for="cv-habilidades">Habilidades</label><textarea id="cv-habilidades" class="precv-input" data-seccion data-validar="texto" data-nombre="Habilidades" aria-describedby="cv-habilidades-error"></textarea><p class="precv-error" id="cv-habilidades-error" hidden></p></div>
+      </div>
+      <div class="acciones">
+        <button type="button" class="btn-secundario" id="cv-deshacer">Deshacer</button>
+        <button type="button" class="btn-primario" id="cv-guardar">Guardar versión</button>
+        <button type="button" class="btn-secundario" id="cv-revisar">Revisar CV</button>
+      </div>
+      <!-- HU-008 -->
+      <p class="precv-ayuda">La revisión de esta demo usa reglas simples (espacios, mayúsculas, tildes, punto final). En la app real la hace IA.</p>
+      <ul class="lista" id="revision-lista" aria-live="polite"></ul>
+    </div>
+
+    <!-- HU-002 -->
+    <div class="panel">
+      <h3>Links de referencia</h3>
+      <form id="links-form" novalidate>
+        <div class="fila">
+          <div class="precv-form-group"><label class="precv-label" for="link-tipo">Tipo</label><select id="link-tipo" class="precv-input"><option>LinkedIn</option><option>Portafolio</option><option>GitHub</option></select></div>
+          <div class="precv-form-group" style="flex-grow:3"><label class="precv-label" for="link-url">URL</label><input id="link-url" class="precv-input" type="text" inputmode="url" placeholder="https://" aria-describedby="link-url-error"></div>
+          <button type="submit" class="btn-secundario">Agregar link</button>
+        </div>
+        <p class="precv-error" id="link-url-error" hidden></p>
+      </form>
+      <ul class="lista" id="links-lista"></ul>
+    </div>
+
+    <!-- HU-003 -->
+    <div class="panel">
+      <h3>Historial de versiones</h3>
+      <ul class="lista" id="versiones-lista"></ul>
+    </div>
+
+    <!-- HU-024 -->
+    <div class="panel">
+      <h3>Plan intensivo para tu entrevista</h3>
+      <form id="plan-form" novalidate>
+        <div class="fila">
+          <div class="precv-form-group"><label class="precv-label" for="plan-fecha">Fecha y hora de tu entrevista</label><input id="plan-fecha" class="precv-input" type="datetime-local" aria-describedby="plan-fecha-error"></div>
+          <button type="submit" class="btn-primario">Generar plan</button>
+        </div>
+        <p class="precv-error" id="plan-fecha-error" hidden></p>
+      </form>
+      <ol class="lista" id="plan-lista"></ol>
+      <div class="fila">
+        <label class="precv-label"><input type="checkbox" id="plan-recordar"> Recordarme cada día (con la pestaña abierta)</label>
+        <div class="precv-form-group"><label class="precv-label" for="plan-hora">Hora del recordatorio</label><input id="plan-hora" class="precv-input" type="time" value="19:00"></div>
+      </div>
+      <p class="estado-texto" id="plan-estado" role="status"></p>
+    </div>
+  </div>
+</section>
+
+<!-- HU-025 -->
+<section class="precv-section-conocequeofrecemos" id="recursos" aria-labelledby="recursos-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="recursos-titulo">Biblioteca de recursos</h2>
+  <div class="fila">
+    <div class="precv-form-group"><label class="precv-label" for="f-sector">Sector</label><select id="f-sector" class="precv-input"><option value="">Todos</option><option value="finanzas">Finanzas y Banca</option><option value="tecnologia">Tecnología</option><option value="marketing">Marketing</option><option value="general">General</option></select></div>
+    <div class="precv-form-group"><label class="precv-label" for="f-nivel">Nivel del puesto</label><select id="f-nivel" class="precv-input"><option value="">Todos</option><option value="practicante">Practicante</option><option value="junior">Junior</option><option value="senior">Senior</option></select></div>
+    <div class="precv-form-group"><label class="precv-label" for="f-debil">Quiero reforzar</label><select id="f-debil" class="precv-input"><option value="">Nada en particular</option><option value="estructura">Estructura de mis respuestas</option><option value="comunicacion">Comunicación sintética</option></select></div>
+  </div>
+  <p class="estado-texto" id="recursos-conteo" role="status"></p>
+  <ul class="recursos-grid" id="recursos-lista"></ul>
+</section>
+
+<!-- HU-016 -->
+<section class="seccion-clara" id="app" aria-labelledby="app-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="app-titulo">PRECV en tu iPhone</h2>
+  <div class="panel bloque-texto">
+    <p>Estamos preparando la app para iPhone y iPad, con tu CV, simulaciones y progreso sincronizados con la versión web. Aún no está en la App Store.</p>
+    <div class="acciones"><button type="button" class="btn-primario" disabled aria-describedby="app-nota">Próximamente en la App Store</button></div>
+    <p class="precv-ayuda" id="app-nota">Déjanos tu correo y te avisamos cuando esté disponible.</p>
+    <form class="precv-auth-form" data-form="avisos" novalidate>
+      <div class="fila">
+        <div class="precv-form-group"><label class="precv-label" for="avisos-correo">Correo electrónico</label><input type="email" id="avisos-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="avisos-correo-error"><p class="precv-error" id="avisos-correo-error" hidden></p></div>
+        <button class="btn-secundario" type="submit">Avísame</button>
+      </div>
+      <p class="precv-status" role="status" hidden></p>
+    </form>
+  </div>
+</section>
+
+<footer class="precv-footer">
+  <div class="precv-footer-grid">
+    <div>
+      <h3>Quiénes somos</h3>
+      <ul><li><a href="#ofrecemos">Nosotros</a></li><li><a href="#ofrecemos">Sostenibilidad</a></li><li><a href="#ofrecemos">Noticias</a></li><li><a href="#ofrecemos">Somos transparentes</a></li></ul>
+    </div>
+    <div>
+      <h3>Ayuda y contacto</h3>
+      <ul><li><a href="#acceso">Canales oficiales</a></li><li><a href="#recursos">Centro de ayuda</a></li><li><a href="#recursos">Preguntas frecuentes</a></li><li><a href="#acceso">Actualiza tus datos</a></li></ul>
+    </div>
+    <div>
+      <h3>Contáctanos</h3>
+      <ul><li>Por WhatsApp, atención las 24 horas</li></ul>
+    </div>
+  </div>
+  <div class="precv-footer-copyright">
+    <p>&copy; Copyright 2026 - Todos los derechos reservados<br>PRECV S.R.L<br>Av. Canadá N° 1180, La Victoria, Lima, Perú<br>RUC: 60000000007</p>
+  </div>
+</footer>
 </body>
 </html>
-
