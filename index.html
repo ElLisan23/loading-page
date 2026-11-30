@@ -17,15 +17,27 @@
 <body>
 <a class="skip-link" href="#contenido">Saltar al contenido</a>
 
+<!-- HU-065: tamaño de letra y alto contraste -->
+<div class="barra-a11y" role="region" aria-label="Accesibilidad">
+  <span id="a11y-escala" aria-live="polite">100 %</span>
+  <button type="button" id="a11y-menos" aria-label="Reducir tamaño de letra">A−</button>
+  <button type="button" id="a11y-reset" aria-label="Restablecer tamaño de letra">A</button>
+  <button type="button" id="a11y-mas" aria-label="Aumentar tamaño de letra">A+</button>
+  <button type="button" id="a11y-contraste" aria-pressed="false">Alto contraste</button>
+</div>
+
 <!-- HU-017: menú con etiquetas claras y orden lógico -->
 <header class="navbar">
   <a class="logo" href="#contenido" aria-label="PRECV, ir al inicio"><span class="logo-texto">PRECV</span></a>
   <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir menú"><span class="nav-toggle-barra"></span></button>
   <nav class="nav-links" id="menu-principal" aria-label="Principal">
     <a href="#ofrecemos">Qué ofrecemos</a>
-    <a href="#cv">Mi espacio</a>
+    <a href="#como-funciona">Cómo funciona</a>
     <a href="#recursos">Recursos</a>
-    <a href="#app">App iPhone</a>
+    <a href="#testimonios">Testimonios</a>
+    <a href="#faq">Preguntas frecuentes</a>
+    <a href="#contacto">Contacto</a>
+    <a href="#cv" class="nav-sesion" hidden>Mi espacio</a>
     <a href="#acceso" data-abrir="login" class="nav-auth">Iniciar sesión</a>
     <a href="#acceso" data-abrir="registro" class="nav-auth nav-cta">Registrarse</a>
     <span class="nav-usuario" id="nav-usuario" hidden></span>
@@ -103,6 +115,10 @@
               </select>
               <p class="precv-error" id="reg-etapa-error" hidden></p>
             </div>
+            <div class="precv-form-group">
+              <label class="precv-check"><input type="checkbox" id="reg-terminos" data-validar="acepto" aria-describedby="reg-terminos-error"> <span>Acepto la <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a> y los <a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones</a>*</span></label>
+              <p class="precv-error" id="reg-terminos-error" hidden></p>
+            </div>
           </div>
           <button class="btn-primario btn-bloque" type="submit">Crear mi cuenta</button>
           <p class="precv-status" role="status" hidden></p>
@@ -128,9 +144,26 @@
               <p class="precv-error" id="login-password-error" hidden></p>
             </div>
           </div>
+          <button type="button" class="enlace-boton" id="ir-recuperar">¿Olvidaste tu contraseña?</button>
           <button class="btn-primario btn-bloque" type="submit">Iniciar sesión</button>
           <p class="precv-status" role="status" hidden></p>
         </form>
+      </div>
+
+      <!-- HU-061 -->
+      <div id="form-recuperar" hidden>
+        <h3 class="precv-auth-titulo">Recupera tu contraseña</h3>
+        <p class="precv-auth-subtitulo">Ingresa tu correo y te enviaremos instrucciones.</p>
+        <form class="precv-auth-form" data-form="recuperar" novalidate>
+          <div class="precv-form-grid"><div class="precv-form-group">
+            <label for="rec-correo" class="precv-label">Correo electrónico*</label>
+            <input type="email" id="rec-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="rec-correo-error" required>
+            <p class="precv-error" id="rec-correo-error" hidden></p>
+          </div></div>
+          <button class="btn-primario btn-bloque" type="submit">Enviar instrucciones</button>
+          <p class="precv-status" role="status" hidden></p>
+        </form>
+        <button type="button" class="enlace-boton" id="volver-login">Volver a iniciar sesión</button>
       </div>
     </div>
 
@@ -166,22 +199,47 @@
   </div>
 </section>
 
-<section class="precv-section-conocequeofrecemos" id="ofrecemos">
-  <h2 class="precv-section-conocequeofrecemos-titulo">Conoce lo que ofrecemos</h2>
+<!-- HU-051 -->
+<section class="precv-section-conocequeofrecemos" id="ofrecemos" aria-labelledby="ofrecemos-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="ofrecemos-titulo">Conoce lo que ofrecemos</h2>
   <div class="tarjetas">
-    <article class="tarjeta">
-      <h3>Simulaciones de entrevistas</h3>
-      <p>Practica entrevistas laborales mediante simulaciones interactivas basadas en situaciones reales de selección.</p>
-    </article>
-    <article class="tarjeta">
-      <h3>Constructor de CV</h3>
-      <p>Edita tu plantilla, guarda versiones para distintas ofertas y expórtalo en un formato limpio, listo para postular.</p>
-    </article>
-    <article class="tarjeta">
-      <h3>Seguimiento de progreso</h3>
-      <p>Revisa tu historial de sesiones, mantén tu racha de práctica y mira cómo mejoras con el tiempo.</p>
-    </article>
+    <article class="tarjeta"><span class="tarjeta-icono" aria-hidden="true">🎤</span><h3>Simulaciones de entrevistas</h3><p>Practica con simulaciones interactivas basadas en situaciones reales de selección y recibe métricas sobre tu desempeño.</p></article>
+    <article class="tarjeta"><span class="tarjeta-icono" aria-hidden="true">📄</span><h3>Asistente de CV</h3><p>Edita tu plantilla, guarda versiones para distintas ofertas y revisa correcciones antes de postular.</p></article>
+    <article class="tarjeta"><span class="tarjeta-icono" aria-hidden="true">🏆</span><h3>Progreso y recompensas</h3><p>Revisa tu historial, mantén tu racha de práctica y mira cómo mejoras con el tiempo.</p></article>
   </div>
+</section>
+
+<!-- HU-054: datos del INEI (EPEN, primer trimestre 2026) -->
+<section class="seccion-clara" id="problema" aria-labelledby="problema-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="problema-titulo">El problema que resolvemos</h2>
+  <div class="tarjetas">
+    <article class="tarjeta"><p class="cifra">9,6 %</p><p>de desempleo entre jóvenes de 14 a 24 años, casi el doble del promedio nacional (5,1 %).</p><p class="precv-ayuda">Fuente: INEI, EPEN, primer trimestre de 2026.</p></article>
+    <article class="tarjeta"><p class="cifra">84,8 %</p><p>de los jóvenes que trabajan lo hace en la informalidad.</p><p class="precv-ayuda">Fuente: INEI, EPEN, primer trimestre de 2026.</p></article>
+    <article class="tarjeta"><p class="cifra">418 900</p><p>personas buscaban empleo activamente en Lima Metropolitana (desempleo de 6,8 %).</p><p class="precv-ayuda">Fuente: INEI, EPEN, primer trimestre de 2026.</p></article>
+  </div>
+  <p class="bloque-texto"><strong>Por eso existe PRECV:</strong> con tanta gente compitiendo por cada oportunidad, llegar preparado marca la diferencia. Practica entrevistas, mejora tu CV y sigue tu avance en un solo lugar.</p>
+</section>
+
+<!-- HU-052 -->
+<section class="precv-section-conocequeofrecemos" id="como-funciona" aria-labelledby="como-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="como-titulo">Cómo funciona</h2>
+  <ol class="tarjetas pasos">
+    <li class="tarjeta"><h3>Crea tu cuenta</h3><p>Regístrate con tu correo y cuéntanos en qué etapa estás.</p></li>
+    <li class="tarjeta"><h3>Practica y mejora tu CV</h3><p>Simula entrevistas, edita tu CV y aplica las correcciones sugeridas.</p></li>
+    <li class="tarjeta"><h3>Sigue tu progreso</h3><p>Revisa tu historial, mantén tu racha y llega listo a tu entrevista.</p></li>
+  </ol>
+  <div class="acciones centro"><a class="btn-primario" href="#acceso" data-abrir="registro">Crear mi cuenta</a></div>
+</section>
+
+<!-- HU-053 -->
+<section class="seccion-clara" id="para-quien" aria-labelledby="para-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="para-titulo">Para quién es PRECV</h2>
+  <fieldset class="chips"><legend class="sr-only">Elige tu etapa</legend>
+    <label class="chip"><input type="radio" name="etapa-sel" value="Estudiante"><span>Estudiante</span></label>
+    <label class="chip"><input type="radio" name="etapa-sel" value="Egresado"><span>Egresado</span></label>
+    <label class="chip"><input type="radio" name="etapa-sel" value="Profesional"><span>Profesional</span></label>
+  </fieldset>
+  <div class="panel bloque-texto" id="etapa-contenido" aria-live="polite"><p>Elige tu etapa para ver cómo te ayuda PRECV.</p></div>
 </section>
 
 <!-- Espacio de trabajo: HU-015 perfiles, HU-001/002/003/008 CV, HU-024 plan -->
@@ -278,6 +336,45 @@
   <ul class="recursos-grid" id="recursos-lista"></ul>
 </section>
 
+<!-- HU-055 -->
+<section class="seccion-clara" id="vista-previa" aria-labelledby="vista-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="vista-titulo">Vista previa de la aplicación</h2>
+  <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Capturas de la aplicación (usa las flechas del teclado)" tabindex="0">
+    <div>
+      <figure class="slide"><img src="img/captura-simulacion.svg" width="640" height="400" alt="Pantalla de simulación de entrevista con una pregunta y barras de métricas"><figcaption>Simulación: responde preguntas reales y mira tus métricas.</figcaption></figure>
+      <figure class="slide"><img src="img/captura-cv.svg" width="640" height="400" alt="Pantalla del editor de CV con secciones de experiencia, educación y habilidades"><figcaption>CV: edita, revisa y guarda versiones para cada oferta.</figcaption></figure>
+      <figure class="slide"><img src="img/captura-progreso.svg" width="640" height="400" alt="Pantalla de progreso con historial de sesiones y racha de práctica"><figcaption>Progreso: sigue tu historial y mantén tu racha.</figcaption></figure>
+    </div>
+    <div class="carrusel-controles"><button type="button" class="btn-secundario" data-prev>Anterior</button><span class="carrusel-pos" aria-live="polite"></span><button type="button" class="btn-secundario" data-next>Siguiente</button></div>
+  </div>
+</section>
+
+<!-- HU-056: testimonios de EJEMPLO, reemplazar por reales -->
+<section class="precv-section-conocequeofrecemos" id="testimonios" aria-labelledby="testi-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="testi-titulo">Testimonios</h2>
+  <div class="carrusel" data-carrusel role="region" aria-roledescription="carrusel" aria-label="Testimonios de usuarios">
+    <div>
+      <figure class="slide testimonio"><img src="img/avatar-1.svg" width="96" height="96" alt="Foto de Camila R."><blockquote>Practiqué varias veces antes de mi primera entrevista y llegué con mucha más seguridad.</blockquote><figcaption>Camila R. · Estudiante</figcaption></figure>
+      <figure class="slide testimonio"><img src="img/avatar-2.svg" width="96" height="96" alt="Foto de Diego M."><blockquote>Guardar versiones de mi CV me ayudó a adaptarlo a cada oferta sin empezar de cero.</blockquote><figcaption>Diego M. · Egresado</figcaption></figure>
+      <figure class="slide testimonio"><img src="img/avatar-3.svg" width="96" height="96" alt="Foto de Lucía P."><blockquote>Los ejemplos con método STAR me ordenaron las ideas para mis respuestas.</blockquote><figcaption>Lucía P. · Profesional</figcaption></figure>
+    </div>
+    <div class="carrusel-controles"><button type="button" class="btn-secundario" data-prev>Anterior</button><span class="carrusel-pos" aria-live="polite"></span><button type="button" class="btn-secundario" data-next>Siguiente</button></div>
+  </div>
+</section>
+
+<!-- HU-057 -->
+<section class="seccion-clara" id="faq" aria-labelledby="faq-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="faq-titulo">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary>¿Para quién es PRECV?</summary><p>Para estudiantes, egresados y profesionales que quieren prepararse para procesos de selección.</p></details>
+    <details><summary>¿Cómo practico una entrevista?</summary><p>Con simulaciones interactivas basadas en situaciones reales. Al terminar recibes métricas de tu desempeño.</p></details>
+    <details><summary>¿Puedo tener más de un CV?</summary><p>Sí. Puedes crear varios perfiles, cada uno con su CV, links, versiones y plan de práctica.</p></details>
+    <details><summary>¿Cómo se tratan mis datos?</summary><p>Se tratan conforme a la Ley N.° 29733. Revisa nuestra política de privacidad antes de registrarte.</p></details>
+    <details><summary>¿Hay app para iPhone?</summary><p>Estamos preparándola. Déjanos tu correo en la sección «PRECV en tu iPhone» y te avisamos.</p></details>
+    <details><summary>¿Qué hago si olvidé mi contraseña?</summary><p>En «Iniciar sesión» elige «¿Olvidaste tu contraseña?» e ingresa tu correo.</p></details>
+  </div>
+</section>
+
 <!-- HU-016 -->
 <section class="seccion-clara" id="app" aria-labelledby="app-titulo">
   <h2 class="precv-section-conocequeofrecemos-titulo" id="app-titulo">PRECV en tu iPhone</h2>
@@ -295,24 +392,71 @@
   </div>
 </section>
 
+<!-- HU-066 -->
+<section class="precv-section-conocequeofrecemos" id="quienes" aria-labelledby="quienes-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="quienes-titulo">Quiénes somos</h2>
+  <p class="bloque-texto" style="margin-top:0"><strong>Nuestra misión:</strong> ayudar a estudiantes, egresados y profesionales a prepararse con confianza para conseguir su próximo empleo.</p>
+  <!-- Reemplazar nombres, roles, fotos y LinkedIn por los reales del equipo -->
+  <div class="equipo">
+    <article class="tarjeta"><img src="img/equipo-1.svg" width="96" height="96" alt="Foto de Nombre Apellido 1"><h3>Nombre Apellido</h3><p>Rol en el equipo</p><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> de Nombre Apellido 1 (se abre en una pestaña nueva)</span></a></article>
+    <article class="tarjeta"><img src="img/equipo-2.svg" width="96" height="96" alt="Foto de Nombre Apellido 2"><h3>Nombre Apellido</h3><p>Rol en el equipo</p><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> de Nombre Apellido 2 (se abre en una pestaña nueva)</span></a></article>
+    <article class="tarjeta"><img src="img/equipo-3.svg" width="96" height="96" alt="Foto de Nombre Apellido 3"><h3>Nombre Apellido</h3><p>Rol en el equipo</p><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> de Nombre Apellido 3 (se abre en una pestaña nueva)</span></a></article>
+    <article class="tarjeta"><img src="img/equipo-4.svg" width="96" height="96" alt="Foto de Nombre Apellido 4"><h3>Nombre Apellido</h3><p>Rol en el equipo</p><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn<span class="sr-only"> de Nombre Apellido 4 (se abre en una pestaña nueva)</span></a></article>
+  </div>
+</section>
+
+<!-- HU-058 y HU-059 -->
+<section class="seccion-clara" id="contacto" aria-labelledby="contacto-titulo">
+  <h2 class="precv-section-conocequeofrecemos-titulo" id="contacto-titulo">Contacto</h2>
+  <div class="contacto-grid">
+    <div class="panel">
+      <h3>Escríbenos tu consulta</h3>
+      <form class="precv-auth-form" data-form="contacto" novalidate>
+        <div class="precv-form-grid">
+          <div class="precv-form-group"><label class="precv-label" for="con-nombre">Nombre*</label><input type="text" id="con-nombre" class="precv-input" data-validar="nombre" autocomplete="name" aria-describedby="con-nombre-error" required><p class="precv-error" id="con-nombre-error" hidden></p></div>
+          <div class="precv-form-group"><label class="precv-label" for="con-correo">Correo electrónico*</label><input type="email" id="con-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="con-correo-error" required><p class="precv-error" id="con-correo-error" hidden></p></div>
+          <div class="precv-form-group"><label class="precv-label" for="con-mensaje">Mensaje* (mínimo 10 caracteres)</label><textarea id="con-mensaje" class="precv-input" data-validar="mensaje" aria-describedby="con-mensaje-error" required></textarea><p class="precv-error" id="con-mensaje-error" hidden></p></div>
+        </div>
+        <button class="btn-primario btn-bloque" type="submit">Enviar consulta</button>
+        <p class="precv-status" role="status" hidden></p>
+      </form>
+    </div>
+    <div class="panel">
+      <h3>WhatsApp</h3>
+      <p>Atención las 24 horas al <strong>+51 999 999 999</strong>.</p>
+      <div class="acciones"><button type="button" class="btn-primario">Escribir por WhatsApp</button></div>
+    </div>
+  </div>
+</section>
+
 <footer class="precv-footer">
   <div class="precv-footer-grid">
-    <div>
-      <h3>Quiénes somos</h3>
-      <ul><li><a href="#ofrecemos">Nosotros</a></li><li><a href="#ofrecemos">Sostenibilidad</a></li><li><a href="#ofrecemos">Noticias</a></li><li><a href="#ofrecemos">Somos transparentes</a></li></ul>
-    </div>
-    <div>
-      <h3>Ayuda y contacto</h3>
-      <ul><li><a href="#acceso">Canales oficiales</a></li><li><a href="#recursos">Centro de ayuda</a></li><li><a href="#recursos">Preguntas frecuentes</a></li><li><a href="#acceso">Actualiza tus datos</a></li></ul>
-    </div>
-    <div>
-      <h3>Contáctanos</h3>
-      <ul><li>Por WhatsApp, atención las 24 horas</li></ul>
+    <div><h3>Quiénes somos</h3><ul><li><a href="#quienes">Nosotros</a></li><li><a href="#problema">El problema</a></li><li><a href="#vista-previa">Vista previa</a></li></ul></div>
+    <div><h3>Ayuda y contacto</h3><ul><li><a href="#faq">Preguntas frecuentes</a></li><li><a href="#contacto">Contacto</a></li><li><a href="#app">App iPhone</a></li><li><a href="#acceso">Actualiza tus datos</a></li></ul></div>
+    <div><h3>Legal</h3><ul>
+      <li><a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad<span class="sr-only"> (pestaña nueva)</span></a></li>
+      <li><a href="terminos.html" target="_blank" rel="noopener noreferrer">Términos y condiciones<span class="sr-only"> (pestaña nueva)</span></a></li>
+      <li><button type="button" class="enlace-boton" id="cookies-config">Configurar cookies</button></li></ul></div>
+    <!-- HU-060 -->
+    <div><h3>Novedades</h3>
+      <form class="precv-auth-form" data-form="suscripcion" novalidate>
+        <label class="precv-label" for="sus-correo">Tu correo electrónico</label>
+        <input type="email" id="sus-correo" class="precv-input" data-validar="correo" autocomplete="email" aria-describedby="sus-correo-error">
+        <p class="precv-error" id="sus-correo-error" hidden></p>
+        <button class="btn-secundario btn-claro" type="submit">Suscribirme</button>
+        <p class="precv-status" role="status" hidden></p>
+      </form>
     </div>
   </div>
   <div class="precv-footer-copyright">
     <p>&copy; Copyright 2026 - Todos los derechos reservados<br>PRECV S.R.L<br>Av. Canadá N° 1180, La Victoria, Lima, Perú<br>RUC: 60000000007</p>
   </div>
 </footer>
+
+<!-- HU-063 -->
+<div id="cookies" class="cookies" role="region" aria-label="Aviso de cookies" hidden>
+  <p>Usamos cookies y almacenamiento local para recordar tus preferencias. Más información en nuestra <a href="privacidad.html" target="_blank" rel="noopener noreferrer">Política de privacidad</a>.</p>
+  <div class="acciones"><button type="button" class="btn-primario" id="cookies-aceptar">Aceptar</button><button type="button" class="btn-secundario" id="cookies-rechazar">Rechazar</button></div>
+</div>
 </body>
 </html>

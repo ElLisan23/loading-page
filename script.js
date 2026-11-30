@@ -1,4 +1,4 @@
-/* PRECV landing: HU-001, 002, 003, 008, 013, 014, 015, 016, 017, 024, 025, 029.
+/* PRECV landing: HU-001, 002, 003, 008, 013 a 017, 024, 025, 029 y 049 a 066.
    Página estática (GitHub Pages): no hay servidor. Los datos viven en el navegador (localStorage)
    y la sesión en sessionStorage. Es una DEMO: en la app real esto lo hace un backend. */
 (function () {
@@ -50,6 +50,7 @@
             tabs[c].boton.tabIndex = activa ? 0 : -1;
             tabs[c].panel.hidden = !activa;
         });
+        document.getElementById('form-recuperar').hidden = true;
         if (darFoco) tabs[nombre].boton.focus();
     }
     Object.keys(tabs).forEach(function (c) {
@@ -79,10 +80,12 @@
         password: v => (v.length >= 8 && /[A-ZÁÉÍÓÚÑ]/.test(v) && /\d/.test(v)) ? '' : 'Mínimo 8 caracteres, con una mayúscula y un número.',
         requerido: v => v ? '' : 'Ingresa tu contraseña.',
         etapa: v => v ? '' : 'Selecciona tu etapa.',
-        texto: (v, i) => v.trim() ? '' : 'Completa la sección de ' + i.dataset.nombre + '.'
+        texto: (v, i) => v.trim() ? '' : 'Completa la sección de ' + i.dataset.nombre + '.',
+        mensaje: v => v.trim().length >= 10 ? '' : 'El mensaje debe tener al menos 10 caracteres.',
+        acepto: v => v ? '' : 'Debes aceptar la política de privacidad y los términos para registrarte.'
     };
     function validarCampo(input) {
-        const mensaje = reglas[input.dataset.validar](input.value, input);
+        const mensaje = reglas[input.dataset.validar](input.type === 'checkbox' ? (input.checked ? '1' : '') : input.value, input);
         const error = document.getElementById(input.id + '-error');
         error.textContent = mensaje;
         error.hidden = !mensaje;
@@ -92,7 +95,7 @@
     $$('[data-validar]').forEach(function (input) {
         input.addEventListener('blur', () => { if (input.value !== '' || input.getAttribute('aria-invalid')) validarCampo(input); });
         input.addEventListener('input', () => { if (input.getAttribute('aria-invalid') === 'true') validarCampo(input); });
-        input.addEventListener('change', () => { if (input.tagName === 'SELECT') validarCampo(input); });
+        input.addEventListener('change', () => { if (input.tagName === 'SELECT' || input.type === 'checkbox') validarCampo(input); });
     });
     function mostrarEstado(form, texto, esError) {
         const estado = $('.precv-status', form);
@@ -146,6 +149,7 @@
         $('#btn-logout').hidden = !u;
         $('#nav-usuario').hidden = !u;
         $$('.nav-auth').forEach(a => { a.hidden = !!u; });
+        $$('.nav-sesion').forEach(a => { a.hidden = !u; });
         $('#cv-bloqueado').hidden = !!u;
         $('#cv-espacio').hidden = !u;
         if (!u) return;
@@ -192,6 +196,23 @@
                 editar(u => { u.nombre = $('#cuenta-nombre').value.trim(); u.etapa = $('#cuenta-etapa').value; u.area = $('#cuenta-area').value.trim(); });
                 $('#nav-usuario').textContent = 'Hola, ' + getU().nombre.split(' ')[0];
                 mostrarEstado(form, 'Datos actualizados.');
+            } else if (f === 'recuperar') {   // HU-061: no revela si la cuenta existe
+                form.reset();
+                mostrarEstado(form, 'Si el correo está registrado, recibirás instrucciones para restablecer tu contraseña. (Demo: no se envía ningún correo.)');
+            } else if (f === 'contacto') {   // HU-058
+                const q = store.get('precv-consultas', []);
+                q.push({ nombre: $('#con-nombre').value.trim(), correo: $('#con-correo').value.trim(), mensaje: $('#con-mensaje').value.trim(), fecha: new Date().toISOString() });
+                store.set('precv-consultas', q);
+                form.reset();
+                campos.forEach(i => i.removeAttribute('aria-invalid'));
+                mostrarEstado(form, 'Gracias, recibimos tu consulta. (Demo: se guarda solo en este navegador.)');
+            } else if (f === 'suscripcion') {   // HU-060
+                const c = $('#sus-correo').value.trim().toLowerCase(), l = store.get('precv-suscritos', []);
+                if (l.indexOf(c) !== -1) { mostrarEstado(form, 'Este correo ya está suscrito.', true); return; }
+                l.push(c);
+                store.set('precv-suscritos', l);
+                form.reset();
+                mostrarEstado(form, '¡Listo! Te suscribiste a las novedades de PRECV.');
             } else if (f === 'avisos') {
                 const lista = store.get('precv-avisos', []);
                 lista.push($('#avisos-correo').value.trim().toLowerCase());
@@ -435,6 +456,71 @@
     }
     ['#f-sector', '#f-nivel', '#f-debil'].forEach(id => $(id).addEventListener('change', pintarRecursos));
     pintarRecursos();
+
+    /* ---------- HU-061: ir y volver de la recuperación ---------- */
+    $('#ir-recuperar').addEventListener('click', function () {
+        tabs.login.panel.hidden = true;
+        $('#form-recuperar').hidden = false;
+        $('#rec-correo').focus();
+    });
+    $('#volver-login').addEventListener('click', () => mostrarTab('login', true));
+
+    /* ---------- HU-053: etapa elegida, contenido y preselección en el registro ---------- */
+    const ETAPAS = {
+        Estudiante: ['Si estás estudiando', 'Empieza antes de graduarte y llega con ventaja a tus primeras prácticas.', ['Arma tu primer CV con una plantilla guiada', 'Practica entrevistas para prácticas preprofesionales', 'Sigue tu progreso con rachas y recompensas']],
+        Egresado: ['Si ya egresaste', 'Convierte tu formación en una postulación sólida y practica antes de cada entrevista.', ['Adapta tu CV a cada oferta con versiones guardadas', 'Simula entrevistas de selección reales', 'Prepara un plan intensivo antes de una entrevista confirmada']],
+        Profesional: ['Si ya trabajas', 'Da el siguiente paso con un CV y un discurso al día.', ['Mantén perfiles separados para cada tipo de puesto', 'Practica entrevistas de nivel Junior y Senior', 'Aprende con ejemplos STAR por sector']]
+    };
+    $$('input[name="etapa-sel"]').forEach(r => r.addEventListener('change', function () {
+        const e = ETAPAS[r.value];
+        $('#etapa-contenido').replaceChildren(el('h3', { textContent: e[0] }), el('p', { textContent: e[1] }), el('ul', { className: 'lista-check' }, ...e[2].map(b => el('li', { textContent: b }))));
+        const s = $('#reg-etapa');
+        s.value = r.value;
+        if (s.getAttribute('aria-invalid')) validarCampo(s);
+    }));
+
+    /* ---------- HU-055 y HU-056: carruseles con botones y flechas del teclado ---------- */
+    $$('[data-carrusel]').forEach(function (raiz) {
+        const slides = $$('.slide', raiz), pos = $('.carrusel-pos', raiz);
+        let i = 0;
+        function ir(n) {
+            i = (n + slides.length) % slides.length;
+            slides.forEach((s, k) => { s.hidden = k !== i; });
+            pos.textContent = (i + 1) + ' de ' + slides.length;
+        }
+        $('[data-prev]', raiz).addEventListener('click', () => ir(i - 1));
+        $('[data-next]', raiz).addEventListener('click', () => ir(i + 1));
+        raiz.addEventListener('keydown', function (e) {
+            if (e.key === 'ArrowRight') { e.preventDefault(); ir(i + 1); }
+            else if (e.key === 'ArrowLeft') { e.preventDefault(); ir(i - 1); }
+        });
+        ir(0);
+    });
+
+    /* ---------- HU-063: cookies ---------- */
+    const aviso = $('#cookies');
+    function decidirCookies(v) { store.set('precv-cookies', v); aviso.hidden = true; }
+    if (!store.get('precv-cookies', null)) aviso.hidden = false;
+    $('#cookies-aceptar').addEventListener('click', () => decidirCookies('aceptadas'));
+    $('#cookies-rechazar').addEventListener('click', () => decidirCookies('rechazadas'));
+    $('#cookies-config').addEventListener('click', function () { aviso.hidden = false; $('#cookies-aceptar').focus(); });
+
+    /* ---------- HU-065: tamaño de letra (90-150 %) y alto contraste ---------- */
+    const pref = Object.assign({ escala: 100, contraste: false }, store.get('precv-a11y', {}));
+    function aplicarA11y() {
+        const h = document.documentElement;
+        h.style.setProperty('--zoom', pref.escala / 100);
+        h.dataset.escala = pref.escala;
+        if (pref.contraste) h.dataset.contraste = 'alto'; else delete h.dataset.contraste;
+        $('#a11y-contraste').setAttribute('aria-pressed', String(pref.contraste));
+        $('#a11y-escala').textContent = pref.escala + ' %';
+        store.set('precv-a11y', pref);
+    }
+    $('#a11y-mas').addEventListener('click', () => { pref.escala = Math.min(150, pref.escala + 10); aplicarA11y(); });
+    $('#a11y-menos').addEventListener('click', () => { pref.escala = Math.max(90, pref.escala - 10); aplicarA11y(); });
+    $('#a11y-reset').addEventListener('click', () => { pref.escala = 100; aplicarA11y(); });
+    $('#a11y-contraste').addEventListener('click', () => { pref.contraste = !pref.contraste; aplicarA11y(); });
+    aplicarA11y();
 
     pintarSesion();
 })();
